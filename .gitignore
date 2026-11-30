@@ -1,0 +1,15 @@
+.venv/
+runtime/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+servidor.pid
+*.log
+*.sqlite*
+*.key
+captures/
+artifacts/
+.pytest_cache/
+*.zip
