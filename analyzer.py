@@ -93,7 +93,14 @@ def catalog(path):
         return base
     with safe_zip(path) as z:
         names = set(z.namelist())
-        root = xml(read_member(z, root_model(z)))
+        # Bambu's exported .gcode.3mf may contain sliced paths without editable geometry.
+        try:model_path=root_model(z)
+        except ValueError:model_path=None
+        root=xml(read_member(z,model_path)) if model_path and model_path in names else None
+        gcode_ids={int(m.group(1)) for n in names if (m:=re.search(r'(?:^|/)plate_(\d+)\.gcode$',n))}
+        recorded=slice_records(z)
+        if root is None and not gcode_ids and not recorded:
+            raise ValueError('3MF sem modelo ou dados fatiados reconhecidos.')
         settings = json.loads(read_member(z, 'Metadata/project_settings.config')) if 'Metadata/project_settings.config' in names else {}
         config = xml(read_member(z, 'Metadata/model_settings.config')) if 'Metadata/model_settings.config' in names else ET.Element('config')
         plates = []
@@ -103,16 +110,18 @@ def catalog(path):
                            'name': data.get('plater_name') or f'Bandeja {len(plates)+1}',
                            'instances': [metadata(i) for i in p.findall('model_instance')]})
         if not plates:
-            plates = [{'id': 1, 'name': 'Modelo 3MF', 'instances': []}]
+            ids=sorted(gcode_ids|{int(k) for k in recorded if str(k).isdigit()}) or [1]
+            plates = [{'id':i,'name':f'Bandeja {i}','instances':[]} for i in ids]
         objects = {}
         for o in config.findall('object'):
             objects[o.get('id')] = dict(metadata(o), parts={p.get('id'): dict(metadata(p), subtype=p.get('subtype')) for p in o.findall('part')})
-        recorded = slice_records(z)
         for p in plates:
             p['recorded'] = recorded.get(str(p['id']), {})
             p['gcode'] = next((n for n in names if re.search(rf'(?:^|/)plate_{p["id"]}\.gcode$', n)), None)
         base.update(kind='3mf', plates=plates, settings=settings, objects=objects,
-                    unit=root.get('unit', 'millimeter'), creator=next((m.text for m in root.findall(C+'metadata') if m.get('name') == 'Application'), None))
+                    geometry_available=root is not None and bool(root.findall(C+'build/'+C+'item')),
+                    unit=root.get('unit', 'millimeter') if root is not None else None,
+                    creator=next((m.text for m in root.findall(C+'metadata') if m.get('name') == 'Application'), None) if root is not None else None)
     return base
 
 
@@ -271,6 +280,10 @@ def analyze_plate(path, plate_id, doc=None):
         with open(path, 'rb') as f:
             g = parse_gcode(f, Path(path).stat().st_size)
         return {'plate': plate, 'gcode': g, 'stats': g['stats'], 'checks': [], 'objects': [], 'triangles': [], 'settings': {}}
+    if doc.get('geometry_available') is False:
+        result=analyze_slicer_data(path,plate_id,doc)
+        result['checks'].append(check('info','Arquivo fatiado sem malha editável','Tempo, consumo e percursos disponíveis foram lidos. Para inspecionar geometria e contato, importe também o projeto 3MF original como outro arquivo.'))
+        return result
     with safe_zip(path) as z:
         model_name = root_model(z)
         root = xml(read_member(z, model_name))

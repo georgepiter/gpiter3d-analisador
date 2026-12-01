@@ -62,6 +62,19 @@ class AnalyzerTests(unittest.TestCase):
             self.assertEqual(r['seconds'],5400)
             self.assertEqual(r['grams'],12.5)
 
+    def test_bambu_gcode_3mf_without_editable_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'export.gcode.3mf'
+            with zipfile.ZipFile(p,'w') as z:
+                z.writestr('Metadata/plate_2.gcode','; total estimated time: 3m 4s\n; total filament weight [g] : 5.5\nM83\nG1 Z.2\nG1 X10 E.1\n')
+            doc=a.catalog(p)
+            self.assertFalse(doc['geometry_available'])
+            self.assertEqual(doc['plates'][0]['id'],2)
+            r=a.analyze_plate(p,2,doc)
+            self.assertEqual(r['stats']['seconds'],184)
+            self.assertEqual(r['stats']['grams'],5.5)
+            self.assertEqual(r['triangles'],[])
+
     def test_mesh_face_cap(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=make_fixture(Path(tmp)/'big.3mf')
