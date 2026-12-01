@@ -137,11 +137,23 @@ Prévia de faces e percursos pode ser simplificada/amostrada. Arcos G2/G3 são m
 
 ## 🧪 Como foi testado
 
-- **17 testes do motor passaram dentro do navegador**, inclusive na versão publicada na Netlify.
-- O teste foi repetido com os cabeçalhos de produção.
-- Foi conferida a leitura de um G-code real: **5.504 segundos / 26,34 g**, conforme o arquivo.
-- Importação, prévia, relatório com créditos e limpeza de sessão foram exercitados.
-- O layout foi conferido em tela de computador e celular.
+**Validação funcional atualizada em 01/12/2026**, usando dois projetos reais e um G-code novo gerado no Bambu Studio. Os modelos do usuário não estão incluídos no repositório.
+
+| Verificação | Resultado observado |
+|---|---|
+| Testes locais | **35 aprovados**: 17 do analisador e 18 do protótipo legado; estes últimos não representam recursos do site público. |
+| Motor no site publicado | **17 testes aprovados** em Python/WebAssembly no navegador. |
+| G-code recém-gerado no Bambu Studio | Cabeçalho com **4.326 segundos (1h12min06s) e 17,53 g**, lidos corretamente pelo site e pelo JSON exportado. |
+| Projeto 3MF fatiado | Geometria, duas bandejas reconhecidas, perfil A1, dois slots e totais do G-code conferidos. |
+| Segundo projeto real | Projeto PETG com quatro bandejas; seleção e análise das bandejas 1 e 4 exercitadas. Sem estimativas gravadas, mostra **“Importe o fatiado”**, sem inventar tempo ou consumo. |
+| Visualização e comparação | Prévia da malha, contato aproximado, navegação por altura Z, referência de comparação e diferenças entre dois fatiamentos exercitados. |
+| Relatório | Exportação JSON, SHA-256, origem dos totais e créditos **George Piter Dev** conferidos. |
+| Proteções e sessão | Arquivo inválido, limite de 40 MiB, limite de três arquivos, cancelamento, recuperação de relatório, remoção e limpeza da sessão exercitados. |
+| Pacote público | Verificador estático passou: sem formulário de login, endpoints de upload do analisador ou dados privados no pacote. |
+
+Os dois fatiamentos de teste foram executados **um por vez**. O processo CLI monitorado ficou em aproximadamente **128 MiB de pico RSS**; isso não mede nem limita a memória total do navegador ou do computador. Os 14 arquivos temporários criados para esta rodada foram enviados à Lixeira após os testes.
+
+A validação anterior também conferiu outro G-code real (**5.504 segundos / 26,34 g**) e o layout em computador e celular.
 
 📋 [Relatório da publicação](docs/VALIDACAO-PUBLICA-2026-12-01.md).
 
@@ -186,7 +198,7 @@ A hospedagem/CDN gratuitos estão sujeitos aos limites dos fornecedores; não h�
 
 ## 📣 Compartilhar com a comunidade
 
-Texto sugerido em [docs/DIVULGACAO.md](docs/DIVULGACAO.md). Compartilhe o **link público do site**, sem prometer que ele evita todas as falhas de impressão.
+Texto pronto para LinkedIn e comunidades em [docs/DIVULGACAO.md](docs/DIVULGACAO.md), com a arte para download. Compartilhe o **link público do site**, sem prometer que ele evita todas as falhas de impressão.
 
 ## 👨‍💻 Créditos
 

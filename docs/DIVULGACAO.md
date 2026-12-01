@@ -1,40 +1,56 @@
-# 📣 Texto para divulgar nas comunidades
+# 📣 Divulgação do GPiter3D
 
-## 🧡 Versão curta
+Material preparado em **01/12/2026**, após a validação funcional. Créditos: **George Piter Dev**.
 
-Pessoal, disponibilizei o **GPiter3D**, um analisador gratuito de arquivos de impressão 3D. Não precisa criar conta nem instalar programa: a análise roda no próprio navegador.
+## 🖼️ Arte pronta para LinkedIn
 
-Dá para abrir 3MF e G-code, explorar a prévia, consultar alguns alertas geométricos e comparar tempo/filamento **quando essas estimativas estão gravadas pelo fatiador**. Também é possível baixar um relatório.
+![GPiter3D: gratuito e sem cadastro, com link da Netlify e créditos George Piter Dev](assets/divulgacao-linkedin-1856-2026-12-01.png)
 
-🔗 **Teste aqui:** https://gpiter3d-analisador.netlify.app/
+[Baixar a arte PNG](assets/divulgacao-linkedin-1856-2026-12-01.png) · 1254 × 1254 pixels.
 
-⚠️ É uma ferramenta de apoio: não é fatiador nem garante aderência ou impressão sem falhas. Feedbacks de uso são bem-vindos!
+A imagem é uma arte promocional ilustrativa. As capturas da interface real estão no [README](../README.md).
 
-👨‍💻 **George Piter Dev — GPiter 3D**
+## 💼 Texto para copiar no LinkedIn
 
-## 💼 Versão para LinkedIn
+🖨️ Antes de gastar filamento, conheça melhor o seu arquivo.
 
-Uma peça soltando da mesa pode comprometer horas de impressão. Essa experiência motivou o GPiter3D: uma ferramenta gratuita de pré-impressão para ajudar a entender melhor o arquivo antes de imprimir.
+Criei o GPiter3D para ajudar quem imprime em 3D a reunir informações do modelo e comparar versões antes de mandar imprimir.
 
-A versão pública funciona sem cadastro e processa os modelos no navegador. Reúne prévia geométrica, contato aproximado, alguns alertas e as estimativas de tempo/filamento que já existem no arquivo fatiado. É possível comparar versões e baixar um relatório JSON.
+🌐 Já está disponível: gratuito, sem cadastro e sem instalar programa.
 
-O motor passou em 17 testes de regressão dentro do navegador, incluindo na versão publicada. Também conferi a leitura de um G-code real.
+O que você pode fazer:
+🧊 Abrir 3MF e G-code e explorar a prévia disponível.
+📐 Conferir dimensões, contato aproximado com a mesa e alertas geométricos.
+⏱️ Consultar tempo e filamento registrados pelo fatiador.
+🔁 Comparar versões e baixar um relatório com a origem dos dados.
+🔒 Processar seus modelos no próprio navegador, sem enviá-los ao servidor de análise.
 
-O limite é importante: não há simulação física, fatiamento automático ou garantia de aderência. A ferramenta complementa a revisão no fatiador e os testes de impressão.
+Testei com dois projetos reais e gerei um G-code novo no Bambu Studio: o site leu corretamente 1h12min06s e 17,53 g. Os 17 testes do motor também passaram na versão publicada.
 
-🔗 https://gpiter3d-analisador.netlify.app/
+👉 Experimente: https://gpiter3d-analisador.netlify.app/
 
-Qual informação você gostaria de conferir com mais facilidade antes de imprimir?
+A ferramenta complementa a revisão no fatiador: não faz fatiamento nem garante aderência, resistência ou impressão sem falhas.
 
-**George Piter Dev — GPiter 3D**
+Teste com um arquivo seu e me conte: qual informação faz mais falta antes de começar uma impressão? 🧡
+
+👨‍💻 Desenvolvido por George Piter Dev — GPiter 3D
 
 #Impressao3D #ManufaturaAditiva #DesenvolvimentoDeSoftware #GPiter3D
 
-## 🖼️ Imagens disponíveis
+## 🧡 Texto curto para comunidades
 
-- `docs/assets/banner.svg`: arte de apresentação com créditos e endereço.
-- `docs/assets/inicio.jpg`: tela inicial real do site público.
-- `docs/assets/analise-real.jpg`: captura de uma análise real de G-code.
-- `docs/assets/mobile.jpg`: captura do layout no celular.
+🖨️ Disponibilizei o GPiter3D: gratuito e sem cadastro!
 
-Estes textos foram preparados para revisão e publicação pelo autor. Nenhuma mensagem foi enviada a comunidades ou redes sociais automaticamente.
+Abra 3MF e G-code no navegador, explore a prévia, confira dimensões e alertas geométricos e compare tempo/filamento quando registrados pelo fatiador. Também dá para baixar o relatório. Seus modelos são processados no navegador, sem envio ao servidor de análise.
+
+👉 https://gpiter3d-analisador.netlify.app/
+
+É uma ferramenta de apoio; não faz fatiamento nem garante impressão sem falhas. Testem e mandem feedback! 🧡
+
+George Piter Dev — GPiter 3D
+
+## ✅ Antes de publicar
+
+Anexe o PNG e copie o texto do canal escolhido. O link público é https://gpiter3d-analisador.netlify.app/. A validação está documentada em [VALIDACAO-PUBLICA-2026-12-01.md](VALIDACAO-PUBLICA-2026-12-01.md).
+
+Os materiais estão prontos; nenhuma postagem foi enviada automaticamente.
