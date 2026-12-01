@@ -1,0 +1,10 @@
+.git
+.venv
+runtime
+__pycache__
+.env*
+artifacts
+captures
+*.log
+*.key
+*.sqlite*
