@@ -13,3 +13,5 @@ captures/
 artifacts/
 .pytest_cache/
 *.zip
+site/dist/
+.netlify/

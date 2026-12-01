@@ -1,28 +1,45 @@
-# Verificação do beta
+# 🧪 Testes da versão pública
 
-Use `python -m unittest -v test_analyzer test_beta`. O relatório local datado em `artifacts/` não é versionado porque pode conter caminhos do computador.
+## 🌍 Motor no navegador
 
-## Cobertura funcional
+Abra **https://gpiter3d-analisador.netlify.app/qa.html** e clique em **Executar verificação**.
 
-| Área | Verificação |
-|---|---|
-| Cadastro/login | Senha mínima, Argon2id, e-mail normalizado, rejeição de duplicata, erro genérico de credenciais |
-| Sessões | Token opaco armazenado somente como hash, logout, expiração, cookie HttpOnly/SameSite e Secure em produção |
-| Isolamento | Conta B recebe 404 ao tentar acessar arquivo, download, tarefa, relatório, exportação, análise ou exclusão da conta A |
-| Interface | Cadastro, importação de amostra, relatório, download, logout, segunda conta vazia e retorno à biblioteca da primeira |
-| Proteção das rotas | Origem, host, cabeçalho de cliente, CSRF de outra sessão, acesso anônimo e caminhos de arquivos internos |
-| Armazenamento | Quota, nomes/extensões, importação inválida, exclusão em cascata, preservação do original e reinício |
-| Recursos | Uma tarefa por conta, subprocesso serializado, interrupção por tempo/memória e recuperação |
-| Motor | Unidades, componentes, cores por peça, limites de geometria, cabeçalhos, extrusão e arquivos fatiados sem malha |
+Foram conferidos **17 testes de regressão do motor**, dentro do navegador e na hospedagem pública. Eles exercitam transformações 3MF, dimensões, unidades, cores por peça, alguns limites geométricos, leitura de cabeçalhos/G-code e `.gcode.3mf` sem malha editável.
 
-Os testes usam dados sintéticos e subprocessos reais do motor. Não são uma auditoria de segurança independente, ensaio físico de impressão ou prova de ausência de bugs. Os limites de memória e tempo devem ser reavaliados no hardware de hospedagem.
+Os dados desses testes são sintéticos. A aprovação dos testes não equivale a um ensaio físico, certificação de impressão ou prova de ausência de bugs.
 
-## Repetir manualmente a separação entre contas
+## 💻 Conferência do pacote
 
-1. Crie uma conta A e importe a amostra.
-2. Analise e guarde o link do relatório.
-3. Saia e crie uma conta B. Sua biblioteca deve estar vazia.
-4. Na conta B, tente o link do relatório de A: deve receber 404.
-5. Saia e entre novamente em A. O histórico deve reaparecer.
+```sh
+node site/build.mjs
+node site/check.mjs
+node --check site/public.js
+node --check site/public-worker.mjs
+```
 
-Os administradores do servidor têm acesso ao armazenamento. O isolamento descrito é entre usuários da aplicação, não criptografia que impeça acesso do operador.
+A verificação do pacote confirma créditos, ausência de formulário de senha, ausência de endpoints de upload no controlador público e exclusão dos dados privados do diretório publicado.
+
+## 🔍 Conferências manuais realizadas
+
+- Importação e análise geométrica da amostra.
+- Leitura de G-code real: **5.504 s e 26,34 g**, iguais aos dados registrados no arquivo.
+- Prévia de percursos e exportação de relatório JSON com créditos.
+- Limpeza da sessão, sem alterar os arquivos originais.
+- Interface em computador e celular.
+- Carregamento do motor com os cabeçalhos de produção.
+- Acesso público na Netlify, sem cadastro ou autenticação do visitante.
+
+As capturas em `docs/assets` foram feitas na versão real do site, sem inserir resultados fictícios na interface.
+
+## 🔁 Testar comparação manualmente
+
+1. Analise um arquivo fatiado e clique **Guardar comparação**.
+2. Analise uma segunda versão, usando a mesma quantidade de peças, material e perfil.
+3. Confira a diferença em **Configuração e evidências**.
+4. Se uma estimativa estiver ausente, a comparação deve declarar que não há dados comparáveis.
+
+A referência é temporária e se perde ao recarregar a página.
+
+## 🗃️ Histórico
+
+Os testes do protótipo antigo com contas permanecem no repositório para preservar sua história técnica. Eles não representam recursos da versão pública atual. A documentação correspondente está em `docs/legacy/TESTING.md`.

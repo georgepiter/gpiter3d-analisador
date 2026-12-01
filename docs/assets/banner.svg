@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-labelledby="title desc">
+<title id="title">GPiter3D — George Piter Dev</title><desc id="desc">Analisador de pré-impressão gratuito, sem cadastro, executado no navegador.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102b48"/><stop offset="1" stop-color="#075d89"/></linearGradient><linearGradient id="accent"><stop stop-color="#ff9a45"/><stop offset="1" stop-color="#f36e25"/></linearGradient></defs>
+<rect width="1280" height="480" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="#ffffff" opacity=".06"><path d="M0 80H1280M0 160H1280M0 240H1280M0 320H1280M0 400H1280M80 0V480M160 0V480M240 0V480M320 0V480M400 0V480M480 0V480M560 0V480M640 0V480M720 0V480M800 0V480M880 0V480M960 0V480M1040 0V480M1120 0V480M1200 0V480"/></g>
+<rect x="64" y="59" width="252" height="35" rx="17" fill="#ffffff" fill-opacity=".12"/>
+<text x="85" y="82" fill="#d6edf9" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">GRÁTIS · SEM CADASTRO</text>
+<text x="64" y="174" fill="white" font-family="Arial,sans-serif" font-size="72" font-weight="800">GPiter<tspan fill="#ff9448">3D</tspan></text>
+<text x="66" y="225" fill="#edf7ff" font-family="Arial,sans-serif" font-size="27">Uma análise antes de imprimir.</text>
+<text x="66" y="272" fill="#b7d8ea" font-family="Arial,sans-serif" font-size="19">3MF e G-code · Prévia 3D · Dados do fatiador</text>
+<rect x="64" y="311" width="465" height="45" rx="9" fill="url(#accent)"/>
+<text x="85" y="339" fill="#142d43" font-family="Arial,sans-serif" font-size="19" font-weight="700">gpiter3d-analisador.netlify.app</text>
+<text x="66" y="412" fill="white" font-family="Arial,sans-serif" font-size="21" font-weight="700">George Piter Dev</text>
+<text x="66" y="441" fill="#a8cddd" font-family="Arial,sans-serif" font-size="14">Modelos processados no próprio navegador.</text>
+<g transform="translate(920 190)" stroke-linejoin="round"><path d="M0 10 125-62 250 10 125 82Z" fill="#1d88bb" stroke="#a7d9ef" stroke-width="3"/><path d="M0 10v145l125 73V82Z" fill="#164d73" stroke="#a7d9ef" stroke-width="3"/><path d="M125 82v146l125-73V10Z" fill="#0d3a5c" stroke="#a7d9ef" stroke-width="3"/><path d="M62-26 188 46M62 46 188-26M62 46v145M188 46v145M0 82l125 73 125-73" fill="none" stroke="#a7d9ef" stroke-opacity=".45" stroke-width="2"/><circle cx="125" cy="82" r="10" fill="#ff9448" stroke="none"/></g>
+</svg>

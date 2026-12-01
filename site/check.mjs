@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'dist');
+const html=await readFile(path.join(root,'index.html'),'utf8'),js=await readFile(path.join(root,'public.js'),'utf8');
+assert(html.includes('George Piter Dev'));
+assert(html.includes('Gratuito e sem cadastro'));
+assert(!html.includes('type="password"'));
+assert(!html.includes('authview'));
+assert(!js.includes('/api/'));
+assert(!/method\s*:\s*['"]POST/i.test(js));
+const names=await readdir(root);
+for(const forbidden of ['runtime','server.py','store.py','beta.sqlite3','session.key','.env'])assert(!names.includes(forbidden));
+for(const required of ['index.html','public-worker.mjs','analyzer.py','_headers','exemplo.3mf'])assert(names.includes(required));
+console.log('Pacote público conferido: créditos, ausência de login, sem endpoints de envio e sem dados privados.');
